@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Smart ToDo Pro</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="topbar">
+  <h2>My Smart ToDo Pro</h2>
+
+  <div class="top-actions">
+    <input id="searchInput" placeholder="Cari tugas..." oninput="renderTasks()">
+    <input type="file" id="importFile" hidden onchange="importBackup(event)">
+  </div>
+</div>
+
+<div class="app">
+
+<aside class="sidebar">
+  <h3>Daftar Kategori</h3>
+  <ul id="categoryList"></ul>
+
+  <div class="new-category">
+    <input id="catName" placeholder="Nama kategori">
+    <input id="catIcon" placeholder="Masukkan ikon">
+    <input type="color" id="catColor">
+    <select id="priority">
+      <option value="1">Tidak penting</option>
+      <option value="2">Cukup penting</option>
+      <option value="3">Penting banget</option>
+    </select>
+    <button onclick="addCategory()">+</button>
+  </div>
+</aside>
+
+<main class="content">
+  <h1 id="currentCategory">Semua Tugas</h1>
+  <select id="taskFilter" onchange="renderTasks()" 
+    style="width:100%; padding:10px; border-radius:10px; margin-bottom:10px;">
+    <option value="all">Semua</option>
+    <option value="pending">Pending</option>
+    <option value="done">Selesai</option>
+    <option value="today">Hari ini</option>
+    <option value="overdue">Terlambat</option>
+  </select>
+
+  <div class="add-task">
+    <input id="taskInput" placeholder="Tambahkan tugas...">
+    <input type="date" id="deadlineDate">
+    <input type="time" id="deadlineTime">
+
+    <button onclick="addTask()">Tambah</button>
+  </div>
+
+  <ul id="taskList" class="task-container"></ul>
+
+
+</main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

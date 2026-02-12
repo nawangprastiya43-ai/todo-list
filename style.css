@@ -1,0 +1,179 @@
+:root{
+  --theme:#2E8B57;      /* Hijau Ramadhan */
+  --bg:#f2f6f9;
+  --card:#ffffff;
+  --text:#1f2937;
+  --accent:#facc15;    /* Kuning lantern/bintang */
+}
+
+body{
+  margin:0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  background: linear-gradient(180deg, #e6f5ee, #f0f6ff);
+  color:var(--text);
+}
+
+/* ===== TOP BAR ===== */
+.topbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:14px 20px;
+  background: linear-gradient(90deg,#1b5e3c,#2e8b57);
+  color:white;
+  box-shadow:0 2px 8px rgba(0,0,0,.15);
+}
+
+/* ===== LAYOUT TENGAH ===== */
+.app{
+  display:flex;
+  flex-direction:column;      
+  align-items:center;         
+  padding:20px;
+  gap:20px;
+}
+
+/* ===== KARTU UMUM ===== */
+.sidebar,
+.content{
+  width:100%;
+  max-width:520px;           
+  background:var(--card);
+  padding:18px 20px;
+  border-radius:16px;
+  box-shadow:0 8px 20px rgba(0,0,0,.06);
+}
+
+.sidebar h3,
+.content h1{
+  text-align:center;
+  color:#14532d;
+}
+
+/* ===== DAFTAR KATEGORI ===== */
+#categoryList{
+  list-style:none;
+  padding:0;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
+#categoryList li{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:10px 12px;
+  border-radius:12px;
+  background:#f3f7f5;
+  border-left:5px solid var(--theme);
+}
+
+#categoryList li span{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:16px;
+  font-weight:500;
+}
+
+/* ikon lebih besar & rapi */
+#categoryList li span em{
+  font-size:22px;
+  font-style:normal;
+}
+
+/* tombol edit & hapus */
+#categoryList button{
+  background:none;
+  border:none;
+  font-size:20px;
+  cursor:pointer;
+}
+
+/* ===== FORM TAMBAH KATEGORI ===== */
+.new-category{
+  margin-top:14px;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+
+.new-category input,
+.new-category select,
+.new-category button{
+  padding:10px;
+  border-radius:10px;
+  border:1px solid #ddd;
+}
+
+/* tombol + */
+.new-category button{
+  background:linear-gradient(90deg,#2e8b57,#1b5e3c);
+  color:white;
+  font-size:18px;
+  border:none;
+}
+
+/* ===== FORM TAMBAH TUGAS (SAMA PERSIS POSISINYA) ===== */
+.add-task{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+
+.add-task input,
+.add-task button{
+  padding:10px;
+  border-radius:10px;
+  border:1px solid #ddd;
+}
+
+.add-task button{
+  background:linear-gradient(90deg,#2e8b57,#1b5e3c);
+  color:white;
+  border:none;
+}
+
+/* ===== DAFTAR TUGAS ===== */
+.task-container{
+  list-style:none;
+  padding:0;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
+.task-item{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:#f8fafc;
+  padding:12px 14px;
+  border-radius:14px;
+  border-left:5px solid var(--theme);
+}
+
+.task-item button{
+  background:none;
+  border:none;
+  font-size:20px;
+  cursor:pointer;
+}
+
+/* ===== RAMADHAN TOUCH ===== */
+.sidebar,
+.content{
+  position:relative;
+}
+
+/* hiasan bulan kecil di pojok kartu */
+.sidebar::after,
+.content::after{
+  content:"🌙";
+  position:absolute;
+  top:8px;
+  right:10px;
+  font-size:22px;
+  opacity:.4;
+}
